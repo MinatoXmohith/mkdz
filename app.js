@@ -237,8 +237,9 @@
         it.el.style.setProperty("--tr", `${(rnd() - 0.5) * 16}deg`);
       } else if (it.kind === "folder") {
         const k = D.brands.indexOf(it.data);
-        x = PAD + (k % 4) * CW + CW / 2 + (rnd() - 0.5) * 24;
-        y = PAD + (2 + Math.floor(k / 4)) * CH + CH / 2 + 30 + (rnd() - 0.5) * 20;
+        // 2 x 2 grid in the left zone of the middle band
+        x = PAD + (k % 2) * 2 * CW + CW + (rnd() - 0.5) * 40;
+        y = PAD + (2 + Math.floor(k / 2)) * CH + CH / 2 + 30 + (rnd() - 0.5) * 20;
         r = (rnd() - 0.5) * 10;
       } else if (it.kind === "sticky") {
         const k = it.i;
