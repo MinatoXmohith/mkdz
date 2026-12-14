@@ -42,6 +42,11 @@ img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); vertical-align: middle; margin-right: 6px; animation: blink 2s steps(1) infinite; }
 @keyframes blink { 50% { opacity: .25; } }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
 
 /* ---------- Boot ---------- */
 #boot {

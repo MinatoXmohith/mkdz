@@ -138,7 +138,7 @@
 
     // posters
     deskPosters.forEach((p) => {
-      const el = html(`<button class="item poster" aria-label="${esc(p.t)} poster"><img src="${posterSrc(p.v[0])}" alt="" decoding="async" draggable="false"><span class="cap">${esc(p.t)}${p.v.length > 1 ? ` <b>· ${p.v.length} colourways</b>` : ""}</span></button>`);
+      const el = html(`<button class="item poster" aria-label="${esc(p.t)} poster"><img src="${posterSrc(p.v[0])}" alt="${esc(p.t)} poster design by MKDZ Studio" decoding="async" draggable="false"><span class="cap">${esc(p.t)}${p.v.length > 1 ? ` <b>· ${p.v.length} colourways</b>` : ""}</span></button>`);
       const img = el.querySelector("img");
       const shape = () => {
         const r = img.naturalWidth / img.naturalHeight;
@@ -160,7 +160,7 @@
       const el = html(`
         <button class="item folder" aria-label="${esc(b.name)} branding case study" style="--fc:${shade(base, -0.1)};--fc2:${base}">
           <span class="back"></span>
-          <span class="peek"><img src="${brandSrc(b.id, 1)}" alt="" draggable="false"></span>
+          <span class="peek"><img src="${brandSrc(b.id, 1)}" alt="${esc(b.name)} ${esc(b.kind)} branding by MKDZ Studio" draggable="false"></span>
           <span class="front" style="color:${dark ? "#f4eee2" : "#151413"}">
             <span><span class="fname">${esc(b.name)}</span><span class="fkind" style="display:block">${esc(b.kind)} · ${b.n} files</span></span>
             <span class="chips">${b.palette.map((c) => `<i style="background:${c}"></i>`).join("")}</span>
@@ -484,11 +484,20 @@
      ========================================================== */
   const wins = new Map();
   const layer = $("#windows");
+  const BASE_TITLE = document.title;
   let zTop = 50, cascade = 0;
+
+  function syncTitle() {
+    const k = topWinKey();
+    const w = k && wins.get(k);
+    const label = w?.getAttribute("aria-label");
+    document.title = label ? `${label} — MKDZ Studio` : BASE_TITLE;
+  }
 
   function focusWin(w) {
     w.style.zIndex = ++zTop;
     wins.forEach((o) => o.classList.toggle("inactive", o !== w));
+    syncTitle();
   }
 
   function syncDock() {
@@ -550,6 +559,7 @@
     if (!w) return;
     wins.delete(key);
     syncDock();
+    syncTitle();
     sfx.close();
     w.classList.add("closing");
     w.addEventListener("animationend", () => w.remove(), { once: true });
@@ -627,7 +637,8 @@
     const next = D.brands[(k + 1) % D.brands.length];
     const s = slug(b.name);
     $(".wt", win).innerHTML = `${esc(b.name)} <span>~/brands/${s}</span>`;
-    win.setAttribute("aria-label", b.name);
+    win.setAttribute("aria-label", `${b.name} (${b.kind})`);
+    syncTitle();
     const body = $(".win-body", win);
     const imgs = Array.from({ length: b.n }, (_, i) => i + 1);
     body.innerHTML = `
@@ -642,7 +653,7 @@
           <div class="pal">${b.palette.map((c) => `<button data-hex="${c}"><i style="background:${c}"></i>${c}</button>`).join("")}</div>
           <div class="nav2"><button data-id="${prev.id}">← ${esc(prev.name)}</button><button data-id="${next.id}">${esc(next.name)} →</button></div>
         </aside>
-        <div class="gallery">${imgs.map((i) => `<button data-i="${i - 1}" aria-label="${esc(b.name)} image ${i}"><img src="${brandSrc(b.id, i)}" alt="" loading="lazy"></button>`).join("")}</div>
+        <div class="gallery">${imgs.map((i) => `<button data-i="${i - 1}" aria-label="${esc(b.name)} image ${i}"><img src="${brandSrc(b.id, i)}" alt="${esc(b.name)} visual identity ${i} by MKDZ Studio" loading="lazy"></button>`).join("")}</div>
       </div>`;
     body.scrollTop = 0;
     $$(".pal button", body).forEach((p) => p.addEventListener("click", () => {
@@ -810,7 +821,7 @@
     lbImg.classList.add("loading");
     lbImg.onload = () => lbImg.classList.remove("loading");
     lbImg.src = it.v[lbState.v];
-    lbImg.alt = it.title;
+    lbImg.alt = `${it.title} — MKDZ Studio`;
     $(".lb-title", lb).textContent = it.title;
     $(".lb-sub", lb).textContent = it.sub;
     $(".lb-count", lb).textContent = `${pad2(lbState.i + 1)} / ${pad2(lbState.list.length)}`;

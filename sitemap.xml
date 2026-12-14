@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://mkdzstudio.site/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://mkdzstudio.site/assets/seo/og-image.jpg</image:loc>
+      <image:title>MKDZ Studio — Mohith, Graphic Designer &amp; Brand Strategist</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mkdzstudio.site/assets/brands/ooo/01-lg.jpg</image:loc>
+      <image:title>Out of Order — Streetwear Branding by MKDZ Studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mkdzstudio.site/assets/brands/petelier/01-lg.jpg</image:loc>
+      <image:title>Petelier — Pet Hotel Branding by MKDZ Studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mkdzstudio.site/assets/brands/deja/01-lg.jpg</image:loc>
+      <image:title>DÉJÀ — Perfume House Branding &amp; Packaging by MKDZ Studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mkdzstudio.site/assets/brands/vein/01-lg.jpg</image:loc>
+      <image:title>VEIN — Fine Jewellery Branding by MKDZ Studio</image:title>
+    </image:image>
+  </url>
+</urlset>
