@@ -9,7 +9,7 @@ window.MKDZ = {
   role: "Graphic designer",
   location: "India",
   since: 2024,
-  email: "hello@mkdzstudio.store",
+  email: "hello@mkdzstudio.site",
   socials: [
     { label: "Instagram", url: "https://instagram.com/mk_dziner" },
     { label: "Behance", url: "https://www.behance.net/mohithreddy14" },
