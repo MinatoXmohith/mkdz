@@ -1,0 +1,21 @@
+{
+  "name": "MKDZ Studio",
+  "short_name": "MKDZ",
+  "description": "MKDZ Studio by Mohith Reddy — Graphic designer and brand strategist based in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1f3a2b",
+  "theme_color": "#1f3a2b",
+  "icons": [
+    {
+      "src": "/assets/seo/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/seo/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
